@@ -12,6 +12,6 @@ output "sg_ids" {
 #     sensitive = true
 # }
 
-output "bastion_sg_id" {
-  value = nonsensitive(data.aws_ssm_parameter.bastion_sg_id.value)
-}
+# output "bastion_sg_id" {
+#   value = nonsensitive(data.aws_ssm_parameter.bastion_sg_id.value)
+# }
