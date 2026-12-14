@@ -11,5 +11,5 @@ variable "zone_id" {
 }
 
 variable "domain_name" {
-    default = "srikanth-suthari.dev"
+    default = "srikanth-suthari.me"
 }
