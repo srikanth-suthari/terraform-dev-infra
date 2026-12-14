@@ -9,7 +9,7 @@ terraform {
     # The bucket should be created first in the aws s3 service
     bucket = "roboshop-dev-infrastructure"
     # Then terraform will automatically create this key in that provided bucket
-    key    = "roboshop-dev-infra-sg-rules"
+    key    = "roboshop-dev-infra-backend-alb"
     region = "us-east-1"
     use_lockfile = true
     encrypt = true
