@@ -4,3 +4,13 @@ resource "aws_security_group" "test" {
     description = "this is created for testing purpose"
     vpc_id = module.vpc.vpc_id
 }
+
+resource "aws_security_group_rule" "bastion_from_internet" {
+    type              = "ingress"
+    security_group_id = "sg-0a24d123d1865e301"
+    cidr_blocks = ["0.0.0.0/0"]
+    from_port         = 22
+    protocol          = "tcp"
+    to_port           = 22
+    description = "SSH from Bastion"
+}
