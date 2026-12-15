@@ -10,6 +10,13 @@ variable "environment" {
     default = "dev"
 }
 
+variable "vpc_tags" {
+    default = {
+        name = "roboshop"
+        terraform = true
+    }
+}
+
 variable "public_subnet_cidrs" {
     default = ["10.0.1.0/24", "10.0.2.0/24"]
 }
