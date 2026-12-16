@@ -14,3 +14,4 @@ resource "aws_security_group_rule" "bastion_from_internet" {
     to_port           = 22
     description = "SSH from Bastion"
 }
+
