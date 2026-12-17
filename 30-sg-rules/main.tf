@@ -8,7 +8,9 @@ resource "aws_security_group_rule" "bastion_from_internet" {
     description = "SSH from Bastion"
 }
 
-# from bastion to mongodb instances on ssh protocol and 22 port
+# From bastion to mongodb instances on ssh protocol and 22 port
+# The source will be the bastion sg_id(bastion security group id)
+# The mongodb accepts the incoming traffic only from bastion sg_id on ssh protocol and 22 port
 resource "aws_security_group_rule" "mongodb_bastion" {
     type = "ingress"
     security_group_id = local.mongodb_sg_id
