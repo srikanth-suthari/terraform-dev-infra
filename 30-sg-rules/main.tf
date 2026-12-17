@@ -8,6 +8,7 @@ resource "aws_security_group_rule" "bastion_from_internet" {
     description = "SSH from Bastion"
 }
 
+# from bastion to mongodb instances on ssh:22 port
 resource "aws_security_group_rule" "mongodb_bastion" {
     type = "ingress"
     security_group_id = local.mongodb_sg_id
@@ -16,3 +17,5 @@ resource "aws_security_group_rule" "mongodb_bastion" {
     protocol = "tcp"
     to_port = 22
 }
+
+resource "aws_security_group" ""
