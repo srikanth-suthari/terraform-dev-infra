@@ -29,3 +29,4 @@ resource "aws_security_group_rule" "cart_bastion" {
     protocol = "-1"
     to_port = 22
 }
+
