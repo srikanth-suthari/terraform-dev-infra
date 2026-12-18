@@ -7,7 +7,7 @@ resource "aws_security_group" "test" {
 
 resource "aws_security_group_rule" "bastion_from_internet" {
     type              = "ingress"
-    security_group_id = "sg-0a24d123d1865e301"
+    security_group_id = aws_security_group.test.id
     cidr_blocks = ["0.0.0.0/0"]
     from_port         = 22
     protocol          = "tcp"
