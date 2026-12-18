@@ -1,7 +1,7 @@
 # Security Group
-resource "aws_security_group" "test" {
+resource "aws_security_group" "bastion" {
     name = "test-instance"
-    description = "this is created for testing purpose"
+    description = "This sg is created for bastion"
     vpc_id = module.vpc.vpc_id
 }
 
