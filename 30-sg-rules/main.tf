@@ -39,3 +39,4 @@ resource "aws_security_group_rule" "catalogue_bastion" {
     protocol = "-1"
     to_port = 22
 }
+
