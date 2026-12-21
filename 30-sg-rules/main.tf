@@ -24,7 +24,7 @@ resource "aws_security_group_rule" "bastion-to-mongodb" {
 
 }
 
-# From bastion to cart on SSH protocol and 22 port
+# From bastion to redis on SSH protocol and 22 port
 resource "aws_security_group_rule" "bastion-to-redis" {
     type = "ingress"
     security_group_id = local.redis_sg_id
@@ -35,7 +35,7 @@ resource "aws_security_group_rule" "bastion-to-redis" {
     description = "SSH from Bastion to Redis"
 }
 
-# From bastion to cart on SSH protocol and 22 port
+# From bastion to mysql on SSH protocol and 22 port
 resource "aws_security_group_rule" "bastion-to-mysql" {
     type = "ingress"
     security_group_id = local.mysql_sg_id
@@ -46,7 +46,7 @@ resource "aws_security_group_rule" "bastion-to-mysql" {
     description = "SSH from Bastion to MySql"
 }
 
-# From bastion to cart on SSH protocol and 22 port
+# From bastion to rabbitmq on SSH protocol and 22 port
 resource "aws_security_group_rule" "bastion-to-rabbitmq" {
     type = "ingress"
     security_group_id = local.rabbitmq_sg_id
@@ -57,7 +57,7 @@ resource "aws_security_group_rule" "bastion-to-rabbitmq" {
     description = "SSH from Bastion to RabbitMQ"
 }
 
-# From bastion to cart on SSH protocol and 22 port
+# From bastion to catalogue on SSH protocol and 22 port
 resource "aws_security_group_rule" "bastion-to-catalogue" {
     type = "ingress"
     security_group_id = local.catalogue_sg_id
@@ -68,7 +68,7 @@ resource "aws_security_group_rule" "bastion-to-catalogue" {
     description = "SSH from Bastion to Catalogue"
 }
 
-# From bastion to cart on SSH protocol and 22 port
+# From bastion to user on SSH protocol and 22 port
 resource "aws_security_group_rule" "bastion-to-user" {
     type = "ingress"
     security_group_id = local.user_sg_id
@@ -90,7 +90,7 @@ resource "aws_security_group_rule" "bastion-to-cart" {
     description = "SSH from Bastion to Cart"
 }
 
-# From bastion to cart on SSH protocol and 22 port
+# From bastion to shipping on SSH protocol and 22 port
 resource "aws_security_group_rule" "bastion-to-shipping" {
     type = "ingress"
     security_group_id = local.shipping_sg_id
@@ -101,7 +101,7 @@ resource "aws_security_group_rule" "bastion-to-shipping" {
     description = "SSH from Bastion to Shipping"
 }
 
-# From bastion to cart on SSH protocol and 22 port
+# From bastion to payment on SSH protocol and 22 port
 resource "aws_security_group_rule" "bastion-to-payment" {
     type = "ingress"
     security_group_id = local.payment_sg_id
