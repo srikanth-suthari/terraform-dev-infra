@@ -5,6 +5,7 @@ terraform {
       version = "~> 6.0"
     }
   }
+  
   backend "s3" {
     # The bucket should be created first in the aws s3 service
     bucket = "my-remote-state-terraform"
