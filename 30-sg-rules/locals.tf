@@ -9,4 +9,5 @@ locals {
     rabbitmq_sg_id = data.aws_ssm_parameter.rabbitmq_sg_id.value
 
     # The Backend Services
+    catalogue_sg_id = data.aws_ssm_parameter.catalogue_sg_id.value
 }
