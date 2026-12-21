@@ -9,7 +9,7 @@ variable "environment" {
 variable "sg_names" {
     default = [
         # databases
-        "mongodb", "redis", "mysql", "rabbitmq",
+        "mongodb", "redis", "mysql", "rabbitmq", "dispatch",
         # backend
         "catalogue", "user", "cart", "shipping", "payment",
         # frontend
