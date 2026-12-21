@@ -5,7 +5,7 @@ resource "aws_security_group_rule" "internet-to-bastion" {
     from_port         = 22
     protocol          = "tcp"
     to_port           = 22
-    description = "SSH from Bastion"
+    description = "SSH from Internet to Bastion Host"
 }
 
 # The source will be the bastion sg_id(bastion security group id)
@@ -18,6 +18,8 @@ resource "aws_security_group_rule" "bastion-to-mongodb" {
     from_port = 22
     protocol = "tcp"
     to_port = 22
+    description = "SSH from Bastion to Mongodb"
+
 }
 
 # From bastion to cart on ssh protocol and 22 port
@@ -28,6 +30,7 @@ resource "aws_security_group_rule" "bastion-to-cart" {
     from_port = 22
     protocol = "-1"
     to_port = 22
+    description = "SSH from Bastion to Cart"
 }
 
 # From bastion to cart on ssh protocol and 22 port
@@ -38,5 +41,6 @@ resource "aws_security_group_rule" "bastion-to-catalogue" {
     from_port = 22
     protocol = "-1"
     to_port = 22
+    description = "SSH from Bastion to Catalogue"
 }
 
