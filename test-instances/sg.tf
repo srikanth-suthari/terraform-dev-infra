@@ -5,7 +5,7 @@ resource "aws_security_group" "bastion" {
     vpc_id = module.vpc.vpc_id
 }
 
-resource "aws_security_group_rule" "bastion_from_internet" {
+resource "aws_security_group_rule" "internet-to-bastion" {
     type              = "ingress"
     security_group_id = aws_security_group.bastion.id
     cidr_blocks       = ["0.0.0.0/0"]
