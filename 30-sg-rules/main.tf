@@ -78,3 +78,36 @@ resource "aws_security_group_rule" "bastion-to-user" {
     to_port = 22
     description = "SSH from Bastion to User"
 }
+
+# From bastion to cart on SSH protocol and 22 port
+resource "aws_security_group_rule" "bastion-to-cart" {
+    type = "ingress"
+    security_group_id = local.cart_sg_id
+    source_security_group_id = local.bastion_sg_id
+    from_port = 22
+    protocol = "-1"
+    to_port = 22
+    description = "SSH from Bastion to Cart"
+}
+
+# From bastion to cart on SSH protocol and 22 port
+resource "aws_security_group_rule" "bastion-to-shipping" {
+    type = "ingress"
+    security_group_id = local.shipping_sg_id
+    source_security_group_id = local.bastion_sg_id
+    from_port = 22
+    protocol = "-1"
+    to_port = 22
+    description = "SSH from Bastion to Shipping"
+}
+
+# From bastion to cart on SSH protocol and 22 port
+resource "aws_security_group_rule" "bastion-to-payment" {
+    type = "ingress"
+    security_group_id = local.payment_sg_id
+    source_security_group_id = local.bastion_sg_id
+    from_port = 22
+    protocol = "-1"
+    to_port = 22
+    description = "SSH from Bastion to Payment"
+}
