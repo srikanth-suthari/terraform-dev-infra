@@ -11,6 +11,7 @@ terraform {
     # Then terraform will automatically create this key in that provided bucket
     key    = "test-dev-project"
     region = "us-east-1"
+    # To lock the state file we use this arguement, if we do not want to lock the state file leave empty
     use_lockfile = true
     encrypt = true
   }
