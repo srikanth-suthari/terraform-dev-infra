@@ -139,12 +139,25 @@ resource "aws_security_group_rule" "bastion-to-frontend" {
 # Connection from catalogue to mongodb
 # Catalogue fetches the details for the products from MongoDB on port "27017" [mongodb's port]
 # So catalogue can connect to mongodb using port 27017
-resource "aws_security_group_rule" "catalogue-to-mongodb" {
-  type              = "ingress"
-  security_group_id = local.mongodb_sg_id   # MongoDB's sg will accept the requests only from catalogue sg
-  source_security_group_id = local.catalogue_sg_id
-  from_port         = 27017     # it's mongodb's default port to access the database
-  protocol          = "tcp"
-  to_port           = 27017
-  description = "catalogue to mongodb - catalogue fetches product details from mongodb"
+# resource "aws_security_group_rule" "catalogue-to-mongodb" {
+#   type              = "ingress"
+#   security_group_id = local.mongodb_sg_id   # MongoDB's sg will accept the requests only from catalogue sg
+#   source_security_group_id = local.catalogue_sg_id
+#   from_port         = 27017     # it's mongodb's default port to access the database
+#   protocol          = "tcp"
+#   to_port           = 27017
+#   description = "catalogue to mongodb - catalogue fetches product details from mongodb"
+# }
+
+resource "aws_vpc_security_group_ingress_rule" "catalogue-to-mongodb" {
+  security_group_id            = local.mongodb_sg_id
+  referenced_security_group_id = local.catalogue_sg_id
+  from_port                    = 27017
+  to_port                      = 27017
+  ip_protocol                  = "tcp"
+  description                  = "catalogue to mongodb - catalogue fetches product details from mongodb"
+
+  tags = {
+    Name = "catalogue-to-mongodb"
+  }
 }
