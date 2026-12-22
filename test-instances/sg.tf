@@ -1,6 +1,6 @@
 # Security Group
 resource "aws_security_group" "bastion" {
-    name = "bastion"
+    name = "${var.project_name}-${var.environment}-bastion_sg"
     description = "This sg is created for bastion"
     vpc_id = module.vpc.vpc_id
 }
