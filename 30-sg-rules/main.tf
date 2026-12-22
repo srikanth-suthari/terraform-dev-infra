@@ -155,7 +155,7 @@ resource "aws_vpc_security_group_ingress_rule" "catalogue-to-mongodb" {
   from_port                    = 27017
   to_port                      = 27017
   ip_protocol                  = "tcp"
-  description                  = "catalogue fetches product details from mongodb"
+  description                  = "catalogue fetches products details from mongodb"
 
   tags = {
     Name = "catalogue-to-mongodb"
