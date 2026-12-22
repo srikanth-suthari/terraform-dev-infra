@@ -141,7 +141,7 @@ resource "aws_security_group_rule" "bastion-to-frontend" {
 # So catalogue can connect to mongodb using port 27017
 resource "aws_security_group_rule" "catalogue-to-mongodb" {
   type              = "ingress"
-  security_group_id = local.mongodb_sg_id
+  security_group_id = local.mongodb_sg_id   # MongoDB's sg will accept the requests only from catalogue sg
   source_security_group_id = local.catalogue_sg_id
   from_port         = 27017     # it's mongodb's default port to access the database
   protocol          = "tcp"
