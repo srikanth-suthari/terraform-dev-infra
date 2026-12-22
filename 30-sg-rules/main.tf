@@ -134,3 +134,17 @@ resource "aws_security_group_rule" "bastion-to-frontend" {
     to_port = 22
     description = "SSH from Bastion to Frontend"
 }
+
+# Communication between services
+# Connection from catalogue to mongodb
+# Catalogue fetches the details for the products from MongoDB on port "27017" [mongodb's port]
+# So catalogue can connect to mongodb using port 27017
+resource "aws_security_group_rule" "catalogue-to-mongodb" {
+  type              = "ingress"
+  security_group_id = local.mongodb_sg_id
+  source_security_group_id = local.catalogue_sg_id
+  from_port         = 27017     # it's mongodb's default port to access the database
+  protocol          = "tcp"
+  to_port           = 27017
+  description = "catalogue to mongodb - catalogue fetches product details from mongodb"
+}
