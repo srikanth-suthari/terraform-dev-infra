@@ -18,7 +18,7 @@ resource "aws_vpc_security_group_ingress_rule" "internet-to-bastion" {
   description                  = "SSH from Internet to Bastion Host"
 
   tags = {
-    Name = "catalogue-to-mongodb"
+    Name = "internet-to-bastion"
   }
 }
 
