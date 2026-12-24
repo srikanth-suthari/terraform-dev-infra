@@ -12,3 +12,19 @@ resource "aws_vpc_security_group_ingress_rule" "internet-to-bastion" {
   }
 }
 
+# These are Databases which are used in our RoboShop-Project
+# The source will be the bastion sg_id(bastion security group id)
+# The mongodb accepts the incoming traffic only from bastion sg_id on SSH protocol and 22 port
+# From bastion to mongodb instances on SSH protocol and 22 port
+resource "aws_vpc_security_group_ingress_rule" "bastion-to-mongodb" {
+  security_group_id            = local.mongodb_sg_id
+  referenced_security_group_id = local.bastion_sg_id
+  from_port                    = 22
+  to_port                      = 22
+  ip_protocol                  = "tcp"
+  description                  = "SSH from Bastion to Mongodb"
+
+  tags = {
+    Name = "bastion-to-mongodb"
+  }
+}
