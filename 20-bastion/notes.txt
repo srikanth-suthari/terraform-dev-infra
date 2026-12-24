@@ -1,0 +1,4 @@
+To Create and Destroy a single resource we can select the resource using -target="resource_name"
+e.g: terraform destroy -auto-approve -target=aws_instance.bastion
+     terraform destroy -auto-approve -target=aws_instance.bastion
+     
