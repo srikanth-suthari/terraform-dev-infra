@@ -1,3 +1,4 @@
+# Enabling SSH connectivity to each instance of each subnet like public, private and database from bastion.
 # Enabling SSH connectivity to bastion host from the internet ["0.0.0.0/0"]
 resource "aws_vpc_security_group_ingress_rule" "internet-to-bastion" {
   security_group_id            = local.bastion_sg_id
