@@ -178,7 +178,7 @@ resource "aws_vpc_security_group_ingress_rule" "catalogut-to-mongodb" {
   from_port                    = 27017
   to_port                      = 27017
   ip_protocol                  = "tcp"
-  description                  = "Catalougue accessing product list from MongoDB"
+  description                  = "Catalogue accessing product list from MongoDB"
 
   tags = {
     Name = "catalogut-to-mongodb"
