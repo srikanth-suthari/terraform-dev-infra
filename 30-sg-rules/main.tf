@@ -270,3 +270,4 @@ resource "aws_vpc_security_group_ingress_rule" "rabbitmq-to-dispatch" {
     Name = "rabbitmq-to-dispatch"
   }
 }
+
