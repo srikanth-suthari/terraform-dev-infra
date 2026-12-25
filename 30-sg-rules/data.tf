@@ -48,6 +48,11 @@ data "aws_ssm_parameter" "dispatch_sg_id" {
 }
 
 # Frontend Security Group Id
+data "aws_ssm_parameter" "backend_alb_sg_id" {
+  name = "/${var.project_name}/${var.environment}/backend_alb_sg_id"
+}
+
+# Frontend Security Group Id
 data "aws_ssm_parameter" "frontend_sg_id" {
   name = "/${var.project_name}/${var.environment}/frontend_sg_id"
 }
