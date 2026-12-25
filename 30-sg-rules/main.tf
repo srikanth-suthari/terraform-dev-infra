@@ -171,7 +171,7 @@ resource "aws_vpc_security_group_ingress_rule" "bastion-to-frontend" {
   }
 }
 
-# From catalogue to mongodb on mongodb's default protocol and default port 27017 [mongodb's default port]
+# From catalogue to mongodb on mongodb's default protocol and default port-27017
 resource "aws_vpc_security_group_ingress_rule" "catalogut-to-mongodb" {
   security_group_id            = local.mongodb_sg_id
   referenced_security_group_id = local.catalogue_sg_id
