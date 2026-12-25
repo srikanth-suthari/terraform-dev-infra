@@ -71,6 +71,7 @@ resource "aws_vpc_security_group_ingress_rule" "bastion-to-rabbitmq" {
   }
 }
 
+# Backend Services
 # From bastion to catalogue on SSH protocol and port 22
 resource "aws_vpc_security_group_ingress_rule" "bastion-to-catalogue" {
   security_group_id            = local.catalogue_sg_id
