@@ -71,3 +71,101 @@ resource "aws_vpc_security_group_ingress_rule" "bastion-to-rabbitmq" {
   }
 }
 
+# From bastion to catalogue on SSH protocol and port 22
+resource "aws_vpc_security_group_ingress_rule" "bastion-to-catalogue" {
+  security_group_id            = local.catalogue_sg_id
+  referenced_security_group_id = local.bastion_sg_id
+  from_port                    = 22
+  to_port                      = 22
+  ip_protocol                  = "tcp"
+  description                  = "SSH from Bastion to Catalogue"
+
+  tags = {
+    Name = "bastion-to-catalogue"
+  }
+}
+
+# From bastion to user on SSH protocol and port 22
+resource "aws_vpc_security_group_ingress_rule" "bastion-to-user" {
+  security_group_id            = local.user_sg_id
+  referenced_security_group_id = local.bastion_sg_id
+  from_port                    = 22
+  to_port                      = 22
+  ip_protocol                  = "tcp"
+  description                  = "SSH from Bastion to User"
+
+  tags = {
+    Name = "bastion-to-user"
+  }
+}
+
+# From bastion to cart on SSH protocol and port 22
+resource "aws_vpc_security_group_ingress_rule" "bastion-to-cart" {
+  security_group_id            = local.cart_sg_id
+  referenced_security_group_id = local.bastion_sg_id
+  from_port                    = 22
+  to_port                      = 22
+  ip_protocol                  = "tcp"
+  description                  = "SSH from Bastion to Cart"
+
+  tags = {
+    Name = "bastion-to-cart"
+  }
+}
+
+# From bastion to shipping on SSH protocol and port 22
+resource "aws_vpc_security_group_ingress_rule" "bastion-to-shipping" {
+  security_group_id            = local.shipping_sg_id
+  referenced_security_group_id = local.bastion_sg_id
+  from_port                    = 22
+  to_port                      = 22
+  ip_protocol                  = "tcp"
+  description                  = "SSH from Bastion to Shipping"
+
+  tags = {
+    Name = "bastion-to-shipping"
+  }
+}
+
+# From bastion to payment on SSH protocol and port 22
+resource "aws_vpc_security_group_ingress_rule" "bastion-to-payment" {
+  security_group_id            = local.payment_sg_id
+  referenced_security_group_id = local.bastion_sg_id
+  from_port                    = 22
+  to_port                      = 22
+  ip_protocol                  = "tcp"
+  description                  = "SSH from Bastion to Payment"
+
+  tags = {
+    Name = "bastion-to-payment"
+  }
+}
+
+# From bastion to dispatch on SSH protocol and port 22
+resource "aws_vpc_security_group_ingress_rule" "bastion-to-dispatch" {
+  security_group_id            = local.dispatch_sg_id
+  referenced_security_group_id = local.bastion_sg_id
+  from_port                    = 22
+  to_port                      = 22
+  ip_protocol                  = "tcp"
+  description                  = "SSH from Bastion to Dispatch"
+
+  tags = {
+    Name = "bastion-to-dispatch"
+  }
+}
+
+# Frontend Service
+# From bastion to frontend on SSH protocol and port 22
+resource "aws_vpc_security_group_ingress_rule" "bastion-to-frontend" {
+  security_group_id            = local.frontend_sg_id
+  referenced_security_group_id = local.bastion_sg_id
+  from_port                    = 22
+  to_port                      = 22
+  ip_protocol                  = "tcp"
+  description                  = "SSH from Bastion to Frontend"
+
+  tags = {
+    Name = "bastion-to-frontend"
+  }
+}
