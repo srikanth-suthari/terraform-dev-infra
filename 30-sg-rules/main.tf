@@ -271,3 +271,18 @@ resource "aws_vpc_security_group_ingress_rule" "rabbitmq-to-dispatch" {
   }
 }
 
+# The communication between internal backend services e.g: cart to catalogue through the backend_alb
+# All the requests pass through the backend_alb to maintain the High Availability of our application
+# From backend_alb to catalogue on catalogue's default protocol and default port-8080
+resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-catalogue" {
+  security_group_id            = local.catalogue_sg_id
+  referenced_security_group_id = local.backend_alb_sg_id
+  from_port                    = 8080
+  to_port                      = 8080
+  ip_protocol                  = "tcp"
+  description                  = "Catalogue is accepting requests from Backend-ALB on port 8080"
+
+  tags = {
+    Name = "backend_alb-to-catalogue"
+  }
+}
