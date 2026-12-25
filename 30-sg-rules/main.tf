@@ -214,3 +214,59 @@ resource "aws_vpc_security_group_ingress_rule" "user-to-redis" {
     Name = "user-to-redis"
   }
 }
+
+# From cart to redis on redis's default protocol and default port-6379
+resource "aws_vpc_security_group_ingress_rule" "cart-to-redis" {
+  security_group_id            = local.redis_sg_id
+  referenced_security_group_id = local.cart_sg_id
+  from_port                    = 6379
+  to_port                      = 6379
+  ip_protocol                  = "tcp"
+  description                  = "Redis is accepting requests from Cart service on port 6379"
+
+  tags = {
+    Name = "cart-to-redis"
+  }
+}
+
+# From shipping to mysql on mysql's default protocol and default port-3306
+resource "aws_vpc_security_group_ingress_rule" "shipping-to-mysql" {
+  security_group_id            = local.mysql_sg_id
+  referenced_security_group_id = local.shipping_sg_id
+  from_port                    = 3306
+  to_port                      = 3306
+  ip_protocol                  = "tcp"
+  description                  = "MySql is accepting requests from Shipping service on port 3306"
+
+  tags = {
+    Name = "shipping-to-mysql"
+  }
+}
+
+# From payment to rabbitmq on rabbitmq's default protocol and default port-3306
+resource "aws_vpc_security_group_ingress_rule" "payment-to-rabbitmq" {
+  security_group_id            = local.rabbitmq_sg_id
+  referenced_security_group_id = local.payment_sg_id
+  from_port                    = 5672
+  to_port                      = 5672
+  ip_protocol                  = "tcp"
+  description                  = "RabbitMQ is accepting requests from Payment service on port 3306"
+
+  tags = {
+    Name = "payment-to-rabbitmq"
+  }
+}
+
+# From rabbitmq to dispatch on dispatch's default protocol and default port-8080
+resource "aws_vpc_security_group_ingress_rule" "rabbitmq-to-dispatch" {
+  security_group_id            = local.dispatch_sg_id
+  referenced_security_group_id = local.rabbitmq_sg_id
+  from_port                    = 8080
+  to_port                      = 8080
+  ip_protocol                  = "tcp"
+  description                  = "Dispatch is accepting requests from RabbitMQ service on port 8080"
+
+  tags = {
+    Name = "rabbitmq-to-dispatch"
+  }
+}
