@@ -180,23 +180,37 @@ resource "aws_vpc_security_group_ingress_rule" "catalogue-to-mongodb" {
   from_port                    = 27017
   to_port                      = 27017
   ip_protocol                  = "tcp"
-  description                  = "Catalogue is accessing products list from MongoDB"
+  description                  = "Catalogue is accessing products list from MongoDB on port 27017"
 
   tags = {
     Name = "catalogut-to-mongodb"
   }
 }
 
-# From catalogue to user on mongodb's default protocol and default port-27017
+# From user to mongodb on mongodb's default protocol and default port-27017
 resource "aws_vpc_security_group_ingress_rule" "user-to-mongodb" {
   security_group_id            = local.mongodb_sg_id
   referenced_security_group_id = local.user_sg_id
   from_port                    = 27017
   to_port                      = 27017
   ip_protocol                  = "tcp"
-  description                  = "MongoDB is accepting requests from User service"
+  description                  = "MongoDB is accepting requests from User service on port 27017"
 
   tags = {
     Name = "user-to-mongodb"
+  }
+}
+
+# From user to redis on redis's default protocol and default port-6379
+resource "aws_vpc_security_group_ingress_rule" "user-to-redis" {
+  security_group_id            = local.redis_sg_id
+  referenced_security_group_id = local.user_sg_id
+  from_port                    = 6379
+  to_port                      = 6379
+  ip_protocol                  = "tcp"
+  description                  = "Redis is accepting requests from User service on port 6379"
+
+  tags = {
+    Name = "user-to-redis"
   }
 }
