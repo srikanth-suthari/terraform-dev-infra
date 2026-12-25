@@ -172,8 +172,9 @@ resource "aws_vpc_security_group_ingress_rule" "bastion-to-frontend" {
   }
 }
 
+# Enabling connectivity between backend services and database services
 # From catalogue to mongodb on mongodb's default protocol and default port-27017
-resource "aws_vpc_security_group_ingress_rule" "catalogut-to-mongodb" {
+resource "aws_vpc_security_group_ingress_rule" "catalogue-to-mongodb" {
   security_group_id            = local.mongodb_sg_id
   referenced_security_group_id = local.catalogue_sg_id
   from_port                    = 27017
@@ -183,5 +184,19 @@ resource "aws_vpc_security_group_ingress_rule" "catalogut-to-mongodb" {
 
   tags = {
     Name = "catalogut-to-mongodb"
+  }
+}
+
+# From catalogue to user on mongodb's default protocol and default port-27017
+resource "aws_vpc_security_group_ingress_rule" "user-to-mongodb" {
+  security_group_id            = local.mongodb_sg_id
+  referenced_security_group_id = local.user_sg_id
+  from_port                    = 27017
+  to_port                      = 27017
+  ip_protocol                  = "tcp"
+  description                  = "MongoDB is accepting requests from User service"
+
+  tags = {
+    Name = "user-to-mongodb"
   }
 }
