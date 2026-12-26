@@ -291,12 +291,26 @@ resource "aws_vpc_security_group_ingress_rule" "bastion-to-backend_alb" {
 resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-catalogue" {
   security_group_id            = local.catalogue_sg_id
   referenced_security_group_id = local.backend_alb_sg_id
-  from_port                    = 8080
-  to_port                      = 8080
+  from_port                    = 80
+  to_port                      = 80
   ip_protocol                  = "tcp"
-  description                  = "Catalogue is accepting requests from Backend-ALB on port 8080"
+  description                  = "Catalogue is accepting requests from Backend-ALB on port 80"
 
   tags = {
     Name = "backend_alb-to-catalogue"
+  }
+}
+
+# From backend_alb to catalogue on catalogue's default protocol and default port - 8080
+resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-cart" {
+  security_group_id            = local.cart_sg_id
+  referenced_security_group_id = local.backend_alb_sg_id
+  from_port                    = 80
+  to_port                      = 80
+  ip_protocol                  = "tcp"
+  description                  = "Cart is accepting requests from Backend-ALB on port 80"
+
+  tags = {
+    Name = "backend_alb-to-cart"
   }
 }
