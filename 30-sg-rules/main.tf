@@ -274,6 +274,7 @@ resource "aws_vpc_security_group_ingress_rule" "rabbitmq-to-dispatch" {
 # The communication between internal backend services e.g: cart to catalogue through the backend_alb
 # All the requests pass through the backend_alb to maintain the High Availability of our application
 # From bastion to backend_alb on tcp protocol and port-80 - backend_alb is accepting traffic on port 80
+# backend_alb is accepting traffic from bastion on tcp protocol and port 80 - * from bastion
 resource "aws_vpc_security_group_ingress_rule" "bastion-to-backend_alb" {
   security_group_id            = local.backend_alb_sg_id
   referenced_security_group_id = local.bastion_sg_id
@@ -287,7 +288,7 @@ resource "aws_vpc_security_group_ingress_rule" "bastion-to-backend_alb" {
   }
 }
 
-# From backend_alb to catalogue on catalogue's default protocol and default port - 8080
+# Catalogue is accepting traffic from backend_alb on tcp protocol and port 80 - * from backend_alb
 resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-catalogue" {
   security_group_id            = local.catalogue_sg_id
   referenced_security_group_id = local.backend_alb_sg_id
@@ -301,7 +302,21 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-catalogue" {
   }
 }
 
-# From backend_alb to catalogue on catalogue's default protocol and default port - 8080
+# User is accepting traffic from backend_alb on tcp protocol and port 80 - * from backend_alb
+resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-user" {
+  security_group_id            = local.user_sg_id
+  referenced_security_group_id = local.backend_alb_sg_id
+  from_port                    = 80
+  to_port                      = 80
+  ip_protocol                  = "tcp"
+  description                  = "User is accepting requests from Backend-ALB on port 80"
+
+  tags = {
+    Name = "backend_alb-to-user"
+  }
+}
+
+# Cart is accepting traffic from backend_alb on tcp protocol and port 80 - * from backend_alb
 resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-cart" {
   security_group_id            = local.cart_sg_id
   referenced_security_group_id = local.backend_alb_sg_id
@@ -312,5 +327,33 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-cart" {
 
   tags = {
     Name = "backend_alb-to-cart"
+  }
+}
+
+# Shipping is accepting traffic from backend_alb on tcp protocol and port 80 - * from backend_alb
+resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-shipping" {
+  security_group_id            = local.shipping_sg_id
+  referenced_security_group_id = local.backend_alb_sg_id
+  from_port                    = 80
+  to_port                      = 80
+  ip_protocol                  = "tcp"
+  description                  = "Shipping is accepting requests from Backend-ALB on port 80"
+
+  tags = {
+    Name = "backend_alb-to-shipping"
+  }
+}
+
+# Payment is accepting traffic from backend_alb on tcp protocol and port 80 - * from backend_alb
+resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-payment" {
+  security_group_id            = local.payment_sg_id
+  referenced_security_group_id = local.backend_alb_sg_id
+  from_port                    = 80
+  to_port                      = 80
+  ip_protocol                  = "tcp"
+  description                  = "Payment is accepting requests from Backend-ALB on port 80"
+
+  tags = {
+    Name = "backend_alb-to-payment"
   }
 }
