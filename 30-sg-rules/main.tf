@@ -283,7 +283,7 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-catalogue" {
   description                  = "Backend ALB is accepting traffic from bastion host on port 80"
 
   tags = {
-    Name = "backend_alb-to-catalogue"
+    Name = "bastion-to-backend-alb"
   }
 }
 
