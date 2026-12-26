@@ -15,7 +15,7 @@ resource "aws_vpc_security_group_ingress_rule" "internet-to-bastion" {
 
 # These are Databases which are used in our RoboShop-Project
 # The source will be the bastion sg_id(bastion security group id)
-# The mongodb accepts the incoming traffic only from bastion sg_id on SSH protocol and 22 port
+# The mongodb accepts the incoming traffic only from bastion host on SSH protocol and port 22
 # From bastion to mongodb instances on SSH protocol and port 22
 resource "aws_vpc_security_group_ingress_rule" "bastion-to-mongodb" {
   security_group_id            = local.mongodb_sg_id
@@ -173,7 +173,7 @@ resource "aws_vpc_security_group_ingress_rule" "bastion-to-frontend" {
 }
 
 # Enabling connectivity between backend services and database services
-# From catalogue to mongodb on mongodb's default protocol and default port-27017
+# From catalogue to mongodb on mongodb's default protocol and default port - 27017
 resource "aws_vpc_security_group_ingress_rule" "catalogue-to-mongodb" {
   security_group_id            = local.mongodb_sg_id
   referenced_security_group_id = local.catalogue_sg_id
@@ -187,7 +187,7 @@ resource "aws_vpc_security_group_ingress_rule" "catalogue-to-mongodb" {
   }
 }
 
-# From user to mongodb on mongodb's default protocol and default port-27017
+# From user to mongodb on mongodb's default protocol and default port - 27017
 resource "aws_vpc_security_group_ingress_rule" "user-to-mongodb" {
   security_group_id            = local.mongodb_sg_id
   referenced_security_group_id = local.user_sg_id
@@ -201,7 +201,7 @@ resource "aws_vpc_security_group_ingress_rule" "user-to-mongodb" {
   }
 }
 
-# From user to redis on redis's default protocol and default port-6379
+# From user to redis on redis's default protocol and default port - 6379
 resource "aws_vpc_security_group_ingress_rule" "user-to-redis" {
   security_group_id            = local.redis_sg_id
   referenced_security_group_id = local.user_sg_id
@@ -215,7 +215,7 @@ resource "aws_vpc_security_group_ingress_rule" "user-to-redis" {
   }
 }
 
-# From cart to redis on redis's default protocol and default port-6379
+# From cart to redis on redis's default protocol and default port - 6379
 resource "aws_vpc_security_group_ingress_rule" "cart-to-redis" {
   security_group_id            = local.redis_sg_id
   referenced_security_group_id = local.cart_sg_id
@@ -229,7 +229,7 @@ resource "aws_vpc_security_group_ingress_rule" "cart-to-redis" {
   }
 }
 
-# From shipping to mysql on mysql's default protocol and default port-3306
+# From shipping to mysql on mysql's default protocol and default port - 3306
 resource "aws_vpc_security_group_ingress_rule" "shipping-to-mysql" {
   security_group_id            = local.mysql_sg_id
   referenced_security_group_id = local.shipping_sg_id
@@ -243,7 +243,7 @@ resource "aws_vpc_security_group_ingress_rule" "shipping-to-mysql" {
   }
 }
 
-# From payment to rabbitmq on rabbitmq's default protocol and default port-3306
+# From payment to rabbitmq on rabbitmq's default protocol and default port - 3306
 resource "aws_vpc_security_group_ingress_rule" "payment-to-rabbitmq" {
   security_group_id            = local.rabbitmq_sg_id
   referenced_security_group_id = local.payment_sg_id
@@ -257,7 +257,7 @@ resource "aws_vpc_security_group_ingress_rule" "payment-to-rabbitmq" {
   }
 }
 
-# From rabbitmq to dispatch on dispatch's default protocol and default port-8080
+# From rabbitmq to dispatch on dispatch's default protocol and default port - 8080
 resource "aws_vpc_security_group_ingress_rule" "rabbitmq-to-dispatch" {
   security_group_id            = local.dispatch_sg_id
   referenced_security_group_id = local.rabbitmq_sg_id
@@ -273,7 +273,7 @@ resource "aws_vpc_security_group_ingress_rule" "rabbitmq-to-dispatch" {
 
 # The communication between internal backend services e.g: cart to catalogue through the backend_alb
 # All the requests pass through the backend_alb to maintain the High Availability of our application
-# From bastion to backend_alb on tcp protocol and port-80-backend_alb is accepting traffic on port 80
+# From bastion to backend_alb on tcp protocol and port-80 - backend_alb is accepting traffic on port 80
 resource "aws_vpc_security_group_ingress_rule" "bastion-to-backend_alb" {
   security_group_id            = local.backend_alb_sg_id
   referenced_security_group_id = local.bastion_sg_id
@@ -287,7 +287,7 @@ resource "aws_vpc_security_group_ingress_rule" "bastion-to-backend_alb" {
   }
 }
 
-# From backend_alb to catalogue on catalogue's default protocol and default port-8080
+# From backend_alb to catalogue on catalogue's default protocol and default port - 8080
 resource "aws_vpc_security_group_ingress_rule" "backend_alb-to-catalogue" {
   security_group_id            = local.catalogue_sg_id
   referenced_security_group_id = local.backend_alb_sg_id
