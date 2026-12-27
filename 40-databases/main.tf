@@ -14,7 +14,7 @@ resource "aws_instance" "mongodb" {
 }
 
 resource "terraform_data" "mongodb" {
-  # This block will configure the mongodb instance whenever the instances's id gets {changed like recreated}
+  # This block will configure the mongodb instance whenever the instances's id gets changed - like recreated
   triggers_replace = [
     aws_instance.mongodb.id
   ]
@@ -50,13 +50,13 @@ resource "aws_instance" "redis" {
     tags = merge (
         local.common_tags,
         {
-            Name = "${local.common_name_suffix}-redis" # roboshop-dev-mongodb
+            Name = "${local.common_name_suffix}-redis" # roboshop-dev-redis
         }
     )
 }
 
 resource "terraform_data" "redis" {
-  # This block will configure the redis instance whenever the instances's id gets {changed like recreated}
+  # This block will configure the redis instance whenever the instances's id gets changed - like recreated
   triggers_replace = [
     aws_instance.redis.id
   ]
@@ -92,13 +92,13 @@ resource "aws_instance" "rabbitmq" {
     tags = merge (
         local.common_tags,
         {
-            Name = "${local.common_name_suffix}-rabbitmq" # roboshop-dev-mongodb
+            Name = "${local.common_name_suffix}-rabbitmq" # roboshop-dev-rabbitmq
         }
     )
 }
 
 resource "terraform_data" "rabbitmq" {
-  # This block will configure the rabbitmq instance whenever the instances's id gets {changed like recreated}
+  # This block will configure the rabbitmq instance whenever the instances's id gets changed - like recreated
   triggers_replace = [
     aws_instance.rabbitmq.id
   ]
