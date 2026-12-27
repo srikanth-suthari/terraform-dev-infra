@@ -281,7 +281,7 @@ resource "aws_vpc_security_group_ingress_rule" "bastion-to-backend_alb" {
   from_port                    = 80
   to_port                      = 80
   ip_protocol                  = "tcp"
-  description                  = "Backend ALB is accepting traffic from bastion host on port 80"
+  description                  = "Backend ALB is accepting traffic from bastion host on port 80 - just to test if the backend alb is accepting the traffic on port 80"
 
   tags = {
     Name = "bastion-to-backend-alb"
