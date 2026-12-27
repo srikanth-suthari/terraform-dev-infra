@@ -1,0 +1,23 @@
+Terraform uses the term "tainted" to describe a resource instance
+  which may not be fully functional, either because its creation
+  partially failed or because you've manually marked it as such using
+  this command.
+
+  This will not modify your infrastructure directly, but subsequent
+  Terraform plans will include actions to destroy the remote object
+  and create a new object to replace it.
+
+  You can remove the "taint" state from a resource instance using
+  the "terraform untaint" command.
+
+  The address is in the usual resource address syntax, such as:
+    aws_instance.foo
+    aws_instance.bar[1]
+    module.foo.module.bar.aws_instance.baz
+
+To taint the resources use -> terraform taint resource_name.internal_reference_name
+e.g:    terraform taint aws_instance.mongodb
+        terraform untaint aws_instance.mongodb
+
+To list the tainted resources
+e.g:    terraform show | grep "(tainted)"
