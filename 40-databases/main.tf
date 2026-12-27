@@ -10,3 +10,24 @@ resource "aws_instance" "mongodb" {
         }
     )
 }
+
+resource "terraform_data" "mongodb" {
+  # This block will configure the mongodb instance whenever the instances's id gets {changed like recreated}
+  triggers_replace = [
+    aws_instance.mongodb.id
+  ]
+
+  connection {
+    type     = "ssh"
+    user     = "ec2-user"
+    password = "DevOps321"
+    # Connecting to the mongodb instance using private ip to configure the instance from remote - like bastion
+    host     = aws_instance.mongodb.private_ip
+  }
+
+  provisioner "remote-exec" {
+    inline = [
+        "echo Hello, Srikanth..!"
+    ]
+  }
+}
