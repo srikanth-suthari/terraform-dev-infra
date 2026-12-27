@@ -56,7 +56,7 @@ resource "aws_instance" "redis" {
 }
 
 resource "terraform_data" "redis" {
-  # This block will configure the mongodb instance whenever the instances's id gets {changed like recreated}
+  # This block will configure the redis instance whenever the instances's id gets {changed like recreated}
   triggers_replace = [
     aws_instance.redis.id
   ]
@@ -65,7 +65,7 @@ resource "terraform_data" "redis" {
     type     = "ssh"
     user     = "ec2-user"
     password = "DevOps321"
-    # Connecting to the mongodb instance using private ip to configure the instance from remote - like bastion
+    # Connecting to the redis instance using private ip to configure the instance from remote - like bastion
     host     = aws_instance.redis.private_ip
   }
 
@@ -79,6 +79,48 @@ resource "terraform_data" "redis" {
         "echo Hello, Srikanth..!",
         "chmod +x /tmp/bootstrap.sh",
         "sudo sh /tmp/bootstrap.sh redis"
+    ]
+  }
+}
+
+# Provisioning ec2-instance and configuring the rabbitmq using terraform remote-exec provisioner
+resource "aws_instance" "rabbitmq" {
+    ami = local.ami_id
+    instance_type = "t3.micro"
+    subnet_id = local.database_subnet_id
+    vpc_security_group_ids = [local.rabbitmq_sg_id]
+    tags = merge (
+        local.common_tags,
+        {
+            Name = "${local.common_name_suffix}-rabbitmq" # roboshop-dev-mongodb
+        }
+    )
+}
+
+resource "terraform_data" "rabbitmq" {
+  # This block will configure the rabbitmq instance whenever the instances's id gets {changed like recreated}
+  triggers_replace = [
+    aws_instance.rabbitmq.id
+  ]
+
+  connection {
+    type     = "ssh"
+    user     = "ec2-user"
+    password = "DevOps321"
+    # Connecting to the rabbitmq instance using private ip to configure the instance from remote - like bastion
+    host     = aws_instance.rabbitmq.private_ip
+  }
+
+  provisioner "file" {
+    source = "bootstrap.sh"
+    destination = "/tmp/bootstrap.sh"
+  }
+
+  provisioner "remote-exec" {
+    inline = [
+        "echo Hello, Srikanth..!",
+        "chmod +x /tmp/bootstrap.sh",
+        "sudo sh /tmp/bootstrap.sh rabbitmq"
     ]
   }
 }
