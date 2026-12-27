@@ -1,5 +1,5 @@
 # Configuring Databases in database-subnet using terrafaform provisioners and ansible roles
-# Provisioning ec2-instance and configuring the mongodb using terraform provisioners - remote-exec
+# Provisioning ec2-instance and configuring the mongodb using terraform remote-exec provisioner
 resource "aws_instance" "mongodb" {
     ami = local.ami_id
     instance_type = "t3.micro"
@@ -41,7 +41,7 @@ resource "terraform_data" "mongodb" {
   }
 }
 
-# Provisioning ec2-instance and configuring the mongodb using terraform provisioners - remote-exec
+# Provisioning ec2-instance and configuring the redis using terraform remote-exec provisioner
 resource "aws_instance" "mongodb" {
     ami = local.ami_id
     instance_type = "t3.micro"
