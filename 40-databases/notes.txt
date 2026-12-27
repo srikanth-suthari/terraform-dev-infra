@@ -19,5 +19,5 @@ To taint the resources use -> terraform taint resource_name.internal_reference_n
 e.g:    terraform taint aws_instance.mongodb
         terraform untaint aws_instance.mongodb
 
-To list the tainted resources
+To list the tainted resources terraform untaint resource_name.internal_reference_name
 e.g:    terraform show | grep "(tainted)"
