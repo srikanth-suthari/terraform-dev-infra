@@ -43,6 +43,6 @@ resource "aws_iam_role_policy_attachment" "attach_mysql_role" {
 }
 
 resource "aws_iam_instance_profile" "mysql_iam_role" {
-  name = "mysql"
+  name = "roboshop-dev-mysql"
   role = aws_iam_role.mysql_role.name
 }
