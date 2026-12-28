@@ -1,6 +1,6 @@
 # Creating SSM Parameter for storing the mysql password
 resource "aws_ssm_parameter" "mysql_password" {
-  name        = "/roboshop/mysql/mysql_root_password"
+  name        = "/roboshop/dev/mysql/mysql_root_password"
   description = "MySQL database password"
   type        = "String"
   value       = var.mysql_password
@@ -30,7 +30,7 @@ resource "aws_iam_policy" "mysql_policy" {
           "ssm:GetParametersByPath"
         ]
         # Replace <region>, <account-id>, and <path> with your values (or use "*" for all parameters)
-        Resource = "arn:aws:ssm:us-east-1:831044922599:parameter/roboshop/mysql/mysql_root_password"
+        Resource = "arn:aws:ssm:us-east-1:831044922599:parameter/roboshop/dev/mysql/mysql_root_password"
       }
     ]
   })
