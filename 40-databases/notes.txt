@@ -16,8 +16,8 @@ Terraform uses the term "tainted" to describe a resource instance
     module.foo.module.bar.aws_instance.baz
 
 To taint the resources use -> terraform taint terraform_data.internal_reference_name
-e.g:    terraform taint aws_instance.mongodb
-        terraform untaint aws_instance.mongodb
+e.g:    terraform taint terraform_data.mongodb
+        terraform untaint terraform_data.mongodb
 
 To list the tainted resources terraform untaint terraform_data.internal_reference_name
 e.g:    terraform show | grep "(tainted)"
