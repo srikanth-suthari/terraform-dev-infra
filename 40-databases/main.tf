@@ -132,6 +132,7 @@ resource "aws_instance" "mysql" {
     subnet_id = local.database_subnet_id
     vpc_security_group_ids = [local.mysql_sg_id]
     # to attach the role to an instnace data.aws_iam_instance_profile.existing_profile.name
+    # The below arguement will attach the instance profile to the mysql instance to access the password
     iam_instance_profile = aws_iam_instance_profile.mysql_profile.name
     tags = merge (
         local.common_tags,

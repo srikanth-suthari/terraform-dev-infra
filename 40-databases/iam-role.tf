@@ -16,7 +16,7 @@ resource "aws_iam_role" "mysql_role" {
   })
 }
 
-# 2. Define the Customer-Managed IAM Policy
+# 2. Define the Customer-Managed IAM Policy for storing MySql password in SSM Parameter
 resource "aws_iam_policy" "mysql_policy" {
   name = "MySqlSSMParameterReader"
   policy = jsonencode({
@@ -36,12 +36,13 @@ resource "aws_iam_policy" "mysql_policy" {
   })
 }
 
-# 3. Attach the Policy to the Role
+# 3. Attaching the Policy to the Role [mysql_policy to mysql_role]
 resource "aws_iam_role_policy_attachment" "attach_mysql_role" {
   role       = aws_iam_role.mysql_role.name
   policy_arn = aws_iam_policy.mysql_policy.arn
 }
 
+# Creating iam instance profile for mysql to attach it to the mysql instance
 resource "aws_iam_instance_profile" "mysql_profile" {
   name = "roboshop-dev-mysql"
   role = aws_iam_role.mysql_role.name
