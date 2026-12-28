@@ -37,7 +37,7 @@ resource "aws_iam_policy" "mysql_policy" {
 }
 
 # 3. Attaching the Policy to the Role [mysql_policy to mysql_role]
-resource "aws_iam_role_policy_attachment" "attach_mysql_role" {
+resource "aws_iam_role_policy_attachment" "attach_mysql_role_to_policy" {
   role       = aws_iam_role.mysql_role.name
   policy_arn = aws_iam_policy.mysql_policy.arn
 }
