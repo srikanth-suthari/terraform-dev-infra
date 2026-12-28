@@ -42,7 +42,7 @@ resource "aws_iam_role_policy_attachment" "attach_mysql_role" {
   policy_arn = aws_iam_policy.mysql_policy.arn
 }
 
-resource "aws_iam_instance_profile" "mysql_profile" {
-  name = "roboshop-dev-mysql"
-  role = aws_iam_role.mysql_role.name
-}
+# resource "aws_iam_instance_profile" "mysql_profile" {
+#   name = "roboshop-dev-mysql"
+#   role = aws_iam_role.mysql_role.name
+# }
