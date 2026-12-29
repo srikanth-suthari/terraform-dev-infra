@@ -1,5 +1,4 @@
 #!/bin/bash
-
 # growing the /home volume for terraform purpose
 growpart /dev/nvme0n1 4
 lvextend -L +30G /dev/mapper/RootVG-homeVol
