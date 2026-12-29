@@ -12,6 +12,8 @@ resource "aws_instance" "bastion" {
     delete_on_termination = true
     }
 
+    user_data             = file("/bastion.sh")
+
     tags = merge (
         local.common_tags,
         {
