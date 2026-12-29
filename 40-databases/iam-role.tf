@@ -16,6 +16,7 @@ resource "aws_iam_role" "mysql_role" {
   })
 }
 
+# Here we are creating a custom policy and attaching to the role which we have created
 # 2. Define the Customer-Managed IAM Policy for storing MySql password in SSM Parameter
 resource "aws_iam_policy" "mysql_policy" {
   name = "MySqlSSMParameterReader"

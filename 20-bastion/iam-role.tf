@@ -2,6 +2,7 @@
 resource "aws_iam_role" "bastion_administrator" {
   name = "AdministratorRoleBastion"
 
+  # The Administrator Policy is managed by AWS. so, we don't need to create policy seperately and attach it
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
