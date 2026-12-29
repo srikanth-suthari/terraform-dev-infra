@@ -7,7 +7,7 @@ dnf install ansible -y
 # cd ansible-playbook
 # ansible-playbook -i inventory main.yaml
 
-REPO_URL=https://github.com/srikanth-suthari/terraform-dev-infra.git
+REPO_URL=https://github.com/srikanth-suthari/ansible-roles-tf.git
 REPO_DIR=/opt/roboshop/ansible
 ANSIBLE_DIR=ansible-roboshop-roles-tf
 
