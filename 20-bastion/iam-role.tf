@@ -9,7 +9,7 @@ resource "aws_iam_role" "bastion_administrator" {
       {
         Effect    = "Allow"
         Action    = "sts:AssumeRole"
-        Principal = { Service = "https://amazonaws.com" }
+        Principal = { Service = "ec2.amazonaws.com" }
       }
     ]
   })
