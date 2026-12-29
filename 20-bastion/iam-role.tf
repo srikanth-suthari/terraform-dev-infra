@@ -16,7 +16,7 @@ resource "aws_iam_role" "bastion_administrator" {
 
 # 2. Attaching the AWS-Managed AdministratorAccess Policy
 resource "aws_iam_role_policy_attachment" "bastion_admin_role_n_policy" {
-  role       = aws_iam_role.bastion_admin_role_n_policy.name
+  role       = aws_iam_role.bastion_administrator.name
   policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
 }
 
