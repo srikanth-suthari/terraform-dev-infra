@@ -10,7 +10,8 @@ resource "aws_instance" "bastion" {
     volume_size           = 30    # Size in GiB (e.g., 30 GB instead of default 8 GB)
     volume_type           = "gp3" # gp3 is faster and cheaper than gp2
     delete_on_termination = true
-  }
+    }
+
     tags = merge (
         local.common_tags,
         {
