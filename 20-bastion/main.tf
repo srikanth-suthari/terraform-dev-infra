@@ -7,7 +7,7 @@ resource "aws_instance" "bastion" {
 
     # Creating the instance with 30GB of disk size instead of 8GB or 10GB (by default aws creates with 8 or 10)
     root_block_device {
-    volume_size           = 40    # Size in GiB (e.g., 30 GB instead of default 8 GB)
+    volume_size           = 50    # Size in GiB (e.g., 30 GB instead of default 8 GB)
     volume_type           = "gp3" # gp3 is faster and cheaper than gp2
     delete_on_termination = true
     }
