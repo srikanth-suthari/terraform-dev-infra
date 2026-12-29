@@ -14,7 +14,6 @@ sudo yum -y install terraform
 cd /home/ec2-user
 git clone https://github.com/srikanth-suthari/terraform-dev-infra.git
 chown ec2-user:ec2-user -R terraform-dev-infra
-cd terraform-dev-infra
-cd 40-databases
+cd terraform-dev-infra/40-databases
 terraform init
 terraform apply -auto-approve
