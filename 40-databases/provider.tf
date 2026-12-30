@@ -11,8 +11,8 @@ terraform {
     # Then terraform will automatically create this key in that provided bucket
     key    = "roboshop-dev-infra-databases"
     region = "us-east-1"
-    use_lockfile = true
-    encrypt = true
+    # use_lockfile = true
+    # encrypt = true
   }
 }
 
