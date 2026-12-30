@@ -1,4 +1,4 @@
-resource "aws_instance" "bastion" {
+resource "aws_instance" "catalogue" {
     ami = local.ami_id
     instance_type = "t3.micro"
     subnet_id = local.private_subnet_id
@@ -8,7 +8,7 @@ resource "aws_instance" "bastion" {
     tags = merge (
         local.common_tags,
         {
-            Name = "${var.project_name}-${var.environment}-bastion"
+            Name = "${var.project_name}-${var.environment}-catalogue"
         }
     )
 }
