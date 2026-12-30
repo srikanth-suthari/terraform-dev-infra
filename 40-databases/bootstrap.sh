@@ -7,8 +7,12 @@ dnf install ansible -y
 # cd ansible-playbook
 # ansible-playbook -i inventory main.yaml
 
+# All this will happen inside the target servers like mongodb, redis, rabbitmq and mysql
+# this repo will be cloned inside each server
 REPO_URL=https://github.com/srikanth-suthari/ansible-roles-tf.git
+# the repo will will be cloned inside this directory
 REPO_DIR=/opt/roboshop/ansible
+# A specific directory to store
 ANSIBLE_DIR=ansible-roles-tf
 
 mkdir -p $REPO_DIR
