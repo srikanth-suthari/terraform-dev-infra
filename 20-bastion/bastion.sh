@@ -7,13 +7,14 @@ xfs_growfs /home
 sudo yum install -y yum-utils
 sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
 sudo yum -y install terraform
-
 # sudo lvreduce -r -L 6G /dev/mapper/RootVG-rootVol
 
 # creating databases
 cd /home/ec2-user
 git clone https://github.com/srikanth-suthari/terraform-dev-infra.git
 chown ec2-user:ec2-user -R terraform-dev-infra
+su
 cd terraform-dev-infra/40-databases
-terraform init
-terraform apply -auto-approve
+# terraform init
+# terraform apply -auto-approve
+su - ec2-user -c "cd /home/ec2-user/terraform-dev-infra/40-databases && terraform init && terraform apply       -auto-approve"
