@@ -22,6 +22,8 @@ touch ansible.log
 cd $REPO_DIR
 
 # check if ansible repo is already cloned or not
+# if the repo is cloned earlier then it will go into that dir and pull the recent changes
+# if the repo is not cloned then it will clone the repo into /opt/roboshop/ansible and cd into it and run the commands
 
 if [ -d $ANSIBLE_DIR ]; then
 
