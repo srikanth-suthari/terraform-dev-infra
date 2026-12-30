@@ -16,4 +16,5 @@ chown ec2-user:ec2-user -R terraform-dev-infra
 cd terraform-dev-infra/40-databases
 # terraform init
 # terraform apply -auto-approve
+# This will change the user from root to ec2-user and change the directory to terraform-dev-infra then execute the terraform init and apply commands
 su - ec2-user -c "cd /home/ec2-user/terraform-dev-infra/40-databases && terraform init && terraform apply       -auto-approve"
