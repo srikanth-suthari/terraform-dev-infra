@@ -8,3 +8,14 @@ aws service-quotas request-service-quota-increase \
   --quota-code L-1216C47A \
   --desired-value 32 \
   --region ap-south-1
+
+# To find the instance profile with name
+aws iam get-instance-profile --instance-profile-name <YOUR_INSTANCE_PROFILE_NAME>
+
+# Remove the role from the instance profile
+aws iam remove-role-from-instance-profile \
+  --instance-profile-name <YOUR_INSTANCE_PROFILE_NAME> \
+  --role-name <ATTACHED_ROLE_NAME>
+
+# Delete the instance profile
+aws iam delete-instance-profile --instance-profile-name <YOUR_INSTANCE_PROFILE_NAME>
