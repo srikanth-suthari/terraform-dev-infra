@@ -15,6 +15,7 @@ cd /home/ec2-user
 git clone https://github.com/srikanth-suthari/terraform-dev-infra.git
 chown ec2-user:ec2-user -R terraform-dev-infra
 cd terraform-dev-infra/40-databases
+
 # so we need to check for the state file using super-user only (Because we are running all the commands in this user-data using root user)
 terraform init
 terraform apply -auto-approve
