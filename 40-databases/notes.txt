@@ -1,3 +1,10 @@
+1. The bootstrap.sh file will be copied to the database instances using provisioner file function
+2. Then the copid script will be executed in each instance like mongodb, redis, rabbitmq and mysql
+3. The script are actually being run in the target instances with inline commands like
+    e.g: "sudo sh bootrsrap.sh mongodb dev"   #Here mongodb is the component and dev is the environment
+4. This will be executed in each instance and all the databases will be provisioned accordingly
+5. For mysql we have implemented the secrets manager or ssm parameter store to fetch the database password
+
 Terraform uses the term "tainted" to describe a resource instance
   which may not be fully functional, either because its creation
   partially failed or because you've manually marked it as such using
