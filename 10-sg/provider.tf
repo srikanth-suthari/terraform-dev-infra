@@ -7,7 +7,7 @@ terraform {
   }
   backend "s3" {
     # The bucket should be created first in the aws s3 service
-    bucket = "roboshop-dev-infrastructure"
+    bucket = "my-remote-state-roboshop"
     # Then terraform will automatically create this key in that provided bucket
     key    = "roboshop-dev-infra-sg's"
     region = "us-east-1"

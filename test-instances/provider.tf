@@ -5,10 +5,10 @@ terraform {
       version = "~> 6.0"
     }
   }
-  
+
   backend "s3" {
     # The bucket should be created first in the aws s3 service
-    bucket = "my-remote-state-terraform"
+    bucket = "my-remote-state-roboshop"
     # Then terraform will automatically create this key in that provided bucket
     key    = "test-dev-project"
     region = "us-east-1"
