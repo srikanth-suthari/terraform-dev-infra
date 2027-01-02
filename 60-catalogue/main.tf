@@ -34,6 +34,7 @@ resource "terraform_data" "catalogue" {
 
   provisioner "remote-exec" {
     inline = [
+        "echo >> 10.0.21.125    mongodb-dev.srikanth-suthari.me",
         "chmod +x /tmp/catalogue.sh",
         # "sudo sh /tmp/catalogue.sh"
         "sudo sh /tmp/catalogue.sh catalogue ${var.environment}"
